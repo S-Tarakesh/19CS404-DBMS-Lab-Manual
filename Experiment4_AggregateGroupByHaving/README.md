@@ -37,124 +37,202 @@ HAVING condition;
 ```
 
 **Question 1**
---
--- Paste Question 1 here
+
+How many patients have insurance coverage valid in each year?
+
+Sample table:Insurance Table
+
+name               |type
+-----------------  |----------
+InsuranceID       | INTEGER
+PatientID          |INTEGER
+InsuranceCompany   |TEXT
+PolicyNumber       |TEXT
+PolicyHolder       |TEXT
+ValidityPeriod     |TEXT
+
 
 ```sql
--- Paste your SQL code below for Question 1
+select strftime("%Y",ValidityPeriod) as ValidityYear, count(ValidityPeriod) as TotalPatients  from Insurance group by ValidityPeriod;
+
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="831" height="380" alt="image" src="https://github.com/user-attachments/assets/681aff4a-d955-4ad2-b446-5bf4dbe5b295" />
+
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+How many prescriptions were written for each medication?
+
+Sample tablePrescriptions Table
 
 ```sql
--- Paste your SQL code below for Question 2
+select Medication,count(prescriptionID)as TotalPrescriptions from Prescriptions group by Medication;
 ```
 
 **Output:**
 
-![Output2](output.png)
+
+<img width="975" height="632" alt="image" src="https://github.com/user-attachments/assets/ea62430a-dd14-44ee-93d9-9f6d621b65ad" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+How many male and female doctors are there in each medical specialty?
+
+Sample table:Doctors Table
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT specialty, gender, COUNT(*) AS total_doctors
+FROM Doctors
+GROUP BY specialty, gender;
 ```
 
 **Output:**
+<img width="902" height="575" alt="image" src="https://github.com/user-attachments/assets/4df7b816-58a2-4f22-8387-a70d8d48cb51" />
 
-![Output3](output.png)
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to find the maximum purchase amount.
+
+Sample table: orders
+
+ord_no   |   purch_amt   |ord_date    |customer_id  |salesman_id|
+----------|  ----------  |----------  |-----------  |-----------|
+70001       |150.5       |2012-10-05  |3005         |5002|
+70009       |270.65      |2012-09-10  |3001         5005|
+70002       |65.26       |2012-10-05  |3002     |    5001|
 
 ```sql
--- Paste your SQL code below for Question 4
+select max(purch_amt) as MAXIMUM from orders;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="957" height="345" alt="image" src="https://github.com/user-attachments/assets/3768b13a-16f1-4532-a7ee-67e87ef3e465" />
+
 
 **Question 5**
----
--- Paste Question 5 here
+
+Write a SQL query to find Who has the highest income among employee living in California?
+
+Table: employee
+
+name      |  type|
+---------- | ----------|
+id          |INTEGER|
+name        |TEXT|
+age         |INTEGER|
+city        |TEXT|
 
 ```sql
--- Paste your SQL code below for Question 5
+select name,max(income) from employee group by city having city="California";
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="800" height="327" alt="image" src="https://github.com/user-attachments/assets/908634af-c122-4836-a587-6f23a1d62a84" />
+
+
 
 **Question 6**
----
--- Paste Question 6 here
+
+Write a SQL query to determine the number of customers who received at least one grade for their activity.
+
+Sample table: customer
+
+customer_id |   cust_name    |    city    | grade | salesman_id 
+-------------|----------------|------------|-------|-------------
+        3002 | Nick Rimando   | New York   |   100 |        5001
+        3007 | Brad Davis     | New York   |   200 |        5001
+        3005 | Graham Zusi    | California |   200 |        5002
 
 ```sql
--- Paste your SQL code below for Question 6
+select count(customer_id) as COUNT from customer where grade is not NULL;
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="636" height="326" alt="image" src="https://github.com/user-attachments/assets/1006f787-3a2d-4953-9604-85e7c3c6bd3f" />
+
 
 **Question 7**
----
--- Paste Question 7 here
+
+Write a SQL query to  find the average salary of all employees?
+
+Table: employee
+
+name     |   type|
+----------|  ----------|
+id         | INTEGER|
+name       | TEXT|
+age        | INTEGER|
+city       | TEXT|
+income     | INTEGER|
 
 ```sql
--- Paste your SQL code below for Question 7
+select avg(income) as Average_Salary from employee;
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="702" height="287" alt="image" src="https://github.com/user-attachments/assets/d93fd76a-fd14-4a8d-bae3-35356950652a" />
+
 
 **Question 8**
----
--- Paste Question 8 here
+
+Write the SQL query that achieves the grouping of data by city, calculates the average income for each city, and includes only those cities where the average income is greater than 500,000.
+
+Sample table: employee
 
 ```sql
--- Paste your SQL code below for Question 8
+select city,AVG(income) from employee group by city having AVG(income)>500000;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="712" height="436" alt="image" src="https://github.com/user-attachments/assets/eb0a2713-416c-46b2-8dbb-5f333afbddc9" />
+
 
 **Question 9**
----
--- Paste Question 9 here
+
+Write the SQL query that accomplishes the selection of number of products for each category from products table which includes only those products where the category ID is greater than 2.
+
+Sample table: products
 
 ```sql
--- Paste your SQL code below for Question 9
+select category_id, count(category_id) as COUNT from products group by category_id having category_id>2;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="777" height="327" alt="image" src="https://github.com/user-attachments/assets/ff8ecf05-87ae-49e6-a34f-6a8d255c3abd" />
+
 
 **Question 10**
----
--- Paste Question 10 here
+
+Write the SQL query that achieves the grouping of data by age intervals using the expression (age/5)5, calculates the average age for each group, and excludes groups where the average age is not less than 24.
+
+Sample table: customer1
+
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT
+    (age / 5) * 5 AS age_interval,
+    AVG(age) AS average_age
+FROM Doctors
+GROUP BY (age / 5) * 5
+HAVING AVG(age) < 24;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="940" height="507" alt="image" src="https://github.com/user-attachments/assets/1bddf836-0bb9-42bb-9717-538b94f952ee" />
+
 
 
 ## RESULT
